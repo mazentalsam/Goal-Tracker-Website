@@ -1,50 +1,74 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <title>TO-DO List</title>
-    <link rel="stylesheet" href="/static/css/style.css" />
-  </head>
-  <body>
-    <!-- logout-->
-  <button id="logout-btn">Logout</button>
-    <!-- create a container for the todo list -->
-    <div id="todo-container">
-      <!-- todo list header -->
-      <div id="header">
-        <h1>To Do List</h1>
-      </div>
+{% extends "base.html" %}
 
-      <!-- create input box -->
-      <div id="todo-form">
-        <input
-          type="text"
-          class="input-item"
-          name="input_box"
-          id="input-box"
-          placeholder="Add Task"
-        />
+{% block content %}
+<div class="dashboard-container">
+  <!-- 🔹 LEFT SIDE: Goals & Tasks -->
+  <div class="todo-container">
+    <header>
+      <h1>To-Do List</h1>
+    </header>
 
-
-        <!-- add button  -->
-        <button id="input-button" onclick="addTask()">Add</button>
-    
-      </div>
-
-      <!-- task list -->
-      <h2>Task List</h2>
-      <ul id="list-container"></ul>
-
-      <hr>
-      <!-- task list counter  -->
-      <div class="counter-container">
-        <div id="task-counters">
-          Completed: <span id="completed-counter">0</span> | Uncompleted:
-          <span id="uncompleted-counter">0</span>
-          <button id="delete-all" onclick="deleteAllTask()">Delete All</button>
-        </div>
-      </div>
+    <!-- Add Task Section -->
+    <div id="todo-form">
+      <input type="text" id="input-box" placeholder="Add Task" />
+      <select id="goal-type">
+        <option value="daily">Daily</option>
+        <option value="weekly">Weekly</option>
+        <option value="monthly">Monthly</option>
+        <option value="yearly">Yearly</option>
+      </select>
+      <button id="input-button" onclick="addTask()">Add</button>
     </div>
 
-    <script type="text/javascript" src="/static/js/script.js"></script>
-  </body>
-</html>
+    <!-- Filters -->
+    <div id="goal-filters">
+      <button onclick="setFilter('all')">All</button>
+      <button onclick="setFilter('daily')">Daily</button>
+      <button onclick="setFilter('weekly')">Weekly</button>
+      <button onclick="setFilter('monthly')">Monthly</button>
+      <button onclick="setFilter('yearly')">Yearly</button>
+    </div>
+
+    <!-- Task List -->
+    <h2>Task List</h2>
+    <ul id="list-container"></ul>
+
+    <!-- Motivation Button -->
+    <div class="motivation-section">
+      <button id="motivate-btn">💪 Motivate Me</button>
+      <p id="motivation-text" class="motivation-text"></p>
+    </div>
+
+    <!-- Counters + Delete All -->
+    <div class="counter-container">
+      <div>
+        Completed: <span id="completed-counter">0</span> |
+        Uncompleted: <span id="uncompleted-counter">0</span>
+      </div>
+      <button id="delete-all" onclick="deleteAllTask()">Delete All</button>
+    </div>
+  </div>
+
+  <!-- 🔹 RIGHT SIDE: Analytics Panel -->
+  <div class="analytics-container">
+    <h2>📊 Goal Progress</h2>
+    <canvas id="progressChart"></canvas>
+  </div>
+</div>
+
+<!-- ✏️ Reflection Modal -->
+<div id="reflection-modal" class="modal hidden">
+  <div class="modal-content">
+    <button id="close-reflection" class="close-btn">✖</button>
+    <h3>Reflect on your accomplishment 🌟</h3>
+    <p id="reflection-task"></p>
+    <textarea
+      id="reflection-input"
+      placeholder="Write a quick reflection..."
+    ></textarea>
+    <div class="modal-actions">
+      <button id="submit-reflection">Save Reflection</button>
+    </div>
+  </div>
+</div>
+{% endblock %}
